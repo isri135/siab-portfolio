@@ -1,3 +1,10 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 4K HEVC camera originals: over GitHub's 100MB limit and not used by the site (web copies live in videos/web/)
+siab-portfolio/videos/walk-in-hooded.mp4
+siab-portfolio/videos/shadow-boxing.mp4
+siab-portfolio/videos/uppercuts-shadowboxing.mp4
+siab-portfolio/videos/guitar-1.mp4
+siab-portfolio/videos/guitar-2.mp4

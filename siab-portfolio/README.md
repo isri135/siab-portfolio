@@ -23,6 +23,12 @@ A static site with no build step. Open `index.html` in a browser to preview it.
 - **Stills** (`assets/photos/`): food, automotive and street photos, resized to 1800px. Edit the `PHOTOS` list in `main.js` to add or remove photos.
 - Your original files were not changed.
 
+## New footage (Dec 2026)
+- **Hero**: `videos/hero-montage.mp4` (16:9) and `videos/hero-montage-vertical.mp4` (9:16, phones), cut from the hooded walk-in, both shadowboxing clips and both guitar clips at half speed, muted. Set in `main.js` → `SETTINGS.hero`. The old `hero-loop` files are no longer used.
+- **Work grid**: web versions in `videos/web/` (1080p60 H.264): Walkout, Shadow Work, Uppercuts, Unplugged, Unplugged II. Posters are in `assets/thumbs/`.
+- **About**: `videos/web/about-loop.mp4` plays in place of a portrait. Set `SETTINGS.aboutLoop` to `""` to go back to `assets/portrait.jpg`.
+- The 4K HEVC originals in `videos/` are not used by the site and most browsers can't play them. Keep them out of the upload if your host has file-size limits.
+
 ## Files to add
 | File | What it is |
 |---|---|

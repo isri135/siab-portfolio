@@ -9,7 +9,10 @@ const SETTINGS = {
   sheetEndpoint: "https://script.google.com/macros/s/AKfycbxStjyr_uaTQ0baSSreD_m0rPB-_PLRIp2Wj5B7ddcIXPSo1Uc5auoDibaOWQUfleL9/exec",
   calendlyUrl: "",                        // e.g. "https://calendly.com/siabfilms/15min"
   // Muted background loops: wide for desktop, vertical for phones
-  hero: { wide: "videos/hero-loop.mp4", tall: "videos/hero-loop-vertical.mp4" }
+  // Montage of the walk-in, shadowboxing and guitar footage (half-speed, muted)
+  hero: { wide: "videos/hero-montage.mp4", tall: "videos/hero-montage-vertical.mp4" },
+  // Muted loop shown in the About section ("" to use assets/portrait.jpg instead)
+  aboutLoop: "videos/web/about-loop.mp4"
 };
 
 /* Filter categories shown above the work grid */
@@ -20,6 +23,7 @@ const CATEGORIES = [
   { key: "documentary", label: "Documentary & Campaign" },
   { key: "brand",       label: "Brand & Food" },
   { key: "interview",   label: "Interview" },
+  { key: "music",       label: "Music Sessions" },
   { key: "cinematic",   label: "Cinematic / Gimbal & Dolly" },
   { key: "vlog",        label: "Vlog" }
 ];
@@ -35,6 +39,21 @@ const WORK = [
   { id: "campaign-doc", title: "Fitz for Ward 5", client: "Political campaign", category: "documentary", format: "wide",
     desc: "A mixed-media short documentary on former world champion Fitz Vanderpool. Archive fight footage, collage animation and the community he's running to serve.",
     src: "videos/fitz-campaign-documentary.mp4", poster: "assets/thumbs/fitz-campaign.jpg" },
+  { id: "walkout", title: "Walkout", client: "Low-key portrait", category: "boxing", format: "wide",
+    desc: "A hooded walk-in that moves from black into a single hard light. Shot in 4K at 120fps.",
+    src: "videos/web/walk-in-hooded.mp4", poster: "assets/thumbs/walk-in-hooded.jpg" },
+  { id: "shadow-work", title: "Shadow Work", client: "Boxing film", category: "boxing", format: "wide",
+    desc: "Shadowboxing lit by one hard light against black. Shot in 4K at 120fps so it holds up in slow motion.",
+    src: "videos/web/shadow-boxing.mp4", poster: "assets/thumbs/shadow-boxing.jpg" },
+  { id: "guitar-1", title: "Unplugged", client: "Acoustic session", category: "music", format: "wide",
+    desc: "An acoustic guitar session against a concrete wall, mixing close-ups of the hands with wider shots of the performer.",
+    src: "videos/web/guitar-1.mp4", poster: "assets/thumbs/guitar-1.jpg" },
+  { id: "uppercuts", title: "Uppercuts", client: "Boxing film", category: "boxing", format: "wide",
+    desc: "Uppercut combinations shot in one hard light, with the hood and shadow doing the work.",
+    src: "videos/web/uppercuts-shadowboxing.mp4", poster: "assets/thumbs/uppercuts-shadowboxing.jpg" },
+  { id: "guitar-2", title: "Unplugged II", client: "Acoustic session", category: "music", format: "wide",
+    desc: "A locked-off wide of the same session with the full performance in one frame.",
+    src: "videos/web/guitar-2.mp4", poster: "assets/thumbs/guitar-2.jpg" },
   { id: "fight-teaser", title: "One Night", client: "WHIP Boxing Academy & Gym", category: "fight", format: "vertical",
     desc: "Teaser for a fight show, cut to build anticipation and sell tickets.",
     src: "videos/fight-show-teaser.mp4", poster: "assets/thumbs/fight-show-teaser.jpg" },
@@ -105,6 +124,17 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduceMotion) heroVid.removeAttribute("autoplay");
 heroVid.addEventListener("error", () => heroVid.remove());
 heroVid.src = matchMedia("(orientation: portrait)").matches ? SETTINGS.hero.tall : SETTINGS.hero.wide;
+
+/* About: muted video loop in place of the portrait */
+const aboutPhoto = $(".about-photo");
+if (SETTINGS.aboutLoop && aboutPhoto) {
+  const av = document.createElement("video");
+  Object.assign(av, { muted: true, loop: true, playsInline: true, autoplay: !reduceMotion, preload: "metadata" });
+  av.className = "about-video"; av.setAttribute("aria-label", "SIABfilms behind the camera, playing guitar");
+  av.addEventListener("error", () => { av.remove(); aboutPhoto.classList.remove("has-video"); });
+  av.src = SETTINGS.aboutLoop;
+  aboutPhoto.classList.add("has-video"); aboutPhoto.appendChild(av);
+}
 
 /* Work grid (items marked soon: true stay hidden until they have a video) */
 const SHOWN = WORK.filter(w => !w.soon);
