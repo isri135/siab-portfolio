@@ -124,7 +124,7 @@ h4 { font-size: 1.1rem; font-weight: 700; }
 .group-title { font-size: 1.5rem; margin-bottom: 18px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .group-title span { font-family: var(--sans); font-size: .75rem; letter-spacing: .14em; color: var(--muted); }
 .film-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.reel-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.reel-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
 .film-grid .card { aspect-ratio: 16/9; }
 .reel-grid .card { aspect-ratio: 9/16; }
 .reel-grid .card .title { font-size: 1.15rem; }
@@ -225,7 +225,7 @@ h4 { font-size: 1.1rem; font-weight: 700; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
-  .reel-grid { grid-template-columns: repeat(3, 1fr); }
+  .reel-grid { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 860px) {
   .nav-toggle { display: flex; }

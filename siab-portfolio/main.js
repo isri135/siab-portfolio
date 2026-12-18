@@ -24,6 +24,7 @@ const CATEGORIES = [
   { key: "brand",       label: "Brand & Food" },
   { key: "interview",   label: "Interview" },
   { key: "music",       label: "Music Sessions" },
+  { key: "effects",     label: "Editing & Effects" },
   { key: "cinematic",   label: "Cinematic / Gimbal & Dolly" },
   { key: "vlog",        label: "Vlog" }
 ];
@@ -54,6 +55,9 @@ const WORK = [
   { id: "guitar-2", title: "Unplugged II", client: "Acoustic session", category: "music", format: "wide",
     desc: "A locked-off wide of the same session with the full performance in one frame.",
     src: "videos/web/guitar-2.mp4", poster: "assets/thumbs/guitar-2.jpg" },
+  { id: "miki-training", title: "Miki Training", client: "Boxing edit", category: "boxing", format: "vertical",
+    desc: "A training reel lit with neon tubes and hard shadows, cut to the beat with glitch transitions.",
+    src: "videos/web/miki-training.mp4", poster: "assets/thumbs/miki-training.jpg" },
   { id: "fight-teaser", title: "One Night", client: "WHIP Boxing Academy & Gym", category: "fight", format: "vertical",
     desc: "Teaser for a fight show, cut to build anticipation and sell tickets.",
     src: "videos/fight-show-teaser.mp4", poster: "assets/thumbs/fight-show-teaser.jpg" },
@@ -72,6 +76,9 @@ const WORK = [
   { id: "pancakes", title: "Pancakes", client: "Food reel", category: "brand", format: "vertical",
     desc: "A macro food reel, from batter to the finished stack.",
     src: "videos/pancakes.mp4", poster: "assets/thumbs/pancakes.jpg" },
+  { id: "hail-mary", title: "The Project Hail Mary Effect", client: "Editing breakdown", category: "effects", format: "vertical",
+    desc: "A recreation of the rotating-frame effect from Project Hail Mary, built in Premiere Pro.",
+    src: "videos/web/project-hail-mary-effect.mp4", poster: "assets/thumbs/project-hail-mary-effect.jpg" },
   { id: "kitchen", title: "Kitchen in Motion", client: "Gimbal work", category: "cinematic", format: "wide", soon: true,
     desc: "Smooth gimbal work in a high-end kitchen.", src: "", embed: "", poster: "" },
   { id: "dolly", title: "Dolly Zoom Study", client: "Camera work", category: "cinematic", format: "vertical", soon: true,
